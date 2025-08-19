@@ -13,4 +13,9 @@
     <PackageReference Include="Swashbuckle.AspNetCore" Version="9.0.3" />
   </ItemGroup>
 
+  <ItemGroup>
+    <ProjectReference Include="..\HospitalPracticeDoctor.Application\HospitalPracticeDoctor.Application.csproj" />
+    <ProjectReference Include="..\HospitalPracticeDoctor.Infrastructure\HospitalPracticeDoctor.Infrastructure.csproj" />
+  </ItemGroup>
+
 </Project>
