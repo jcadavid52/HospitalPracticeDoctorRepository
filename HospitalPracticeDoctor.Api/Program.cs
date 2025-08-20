@@ -1,3 +1,4 @@
+using HospitalPracticeDoctor.Api.Middleware;
 using HospitalPracticeDoctor.Application;
 using HospitalPracticeDoctor.Infrastructure;
 
@@ -12,8 +13,15 @@ var app = builder.Build();
 if (app.Environment.IsDevelopment())
 {
     app.UseSwagger();
-    app.UseSwaggerUI();
+    app.UseSwaggerUI(c =>
+    {
+        c.SwaggerEndpoint("/swagger/v1/swagger.json", "Hospital Practice Doctor API v1");
+        c.RoutePrefix = string.Empty;
+    });
 }
+
+app.UseMiddleware<AppExceptionHandlerMiddleware>();
+app.UseMiddleware<DatabaseExceptionMiddleware>();
 app.UseHttpsRedirection();
 app.MapControllers();
 app.Run();
