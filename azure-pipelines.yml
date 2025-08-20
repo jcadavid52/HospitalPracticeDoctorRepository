@@ -1,0 +1,71 @@
+pr:
+  branches:
+    include:
+      - develop
+
+pool:
+  vmImage: 'ubuntu-latest'
+
+variables:
+  buildConfiguration: 'Release'
+
+steps:
+- task: UseDotNet@2
+  inputs:
+    packageType: 'sdk'
+    version: '8.0.x'
+    installationPath: $(Agent.ToolsDirectory)/dotnet
+
+- task: DotNetCoreCLI@2
+  displayName: 'Restore'
+  inputs:
+    command: 'restore'
+    projects: '**/*.csproj'
+
+- task: DotNetCoreCLI@2
+  displayName: 'Build'
+  inputs:
+    command: 'build'
+    arguments: '--configuration $(buildConfiguration)'
+
+- task: DotNetCoreCLI@2
+  displayName: 'Testing'
+  inputs:
+    command: 'test'
+    projects: '**/*Tests.csproj'
+    arguments: >
+      --configuration $(buildConfiguration)
+      --collect:"XPlat Code Coverage"
+    publishTestResults: true
+
+- task: PublishTestResults@2
+  displayName: 'Publicar resultados de pruebas'
+  inputs:
+    testResultsFormat: 'VSTest'
+    testResultsFiles: '**/TestResults/*.trx'
+    failTaskOnFailedTests: true
+
+- task: PublishCodeCoverageResults@2
+  displayName: 'Publicar cobertura de código'
+  inputs:
+    codeCoverageTool: 'Cobertura'
+    summaryFileLocation: '$(Agent.TempDirectory)/**/coverage.cobertura.xml'
+
+- script: |
+    sudo apt-get update
+    sudo apt-get install -y libxml2-utils bc
+  displayName: 'Instalar xmllint y bc'
+
+- task: reportgenerator@5
+  displayName: 'Generar reporte HTML de cobertura'
+  inputs:
+    reports: '$(Agent.TempDirectory)/**/coverage.cobertura.xml'
+    targetdir: '$(Build.ArtifactStagingDirectory)/CoverageReport'
+    reporttypes: 'HtmlInline_AzurePipelines'
+
+- task: PublishBuildArtifacts@1
+  displayName: 'Publicar reporte de cobertura como artefacto'
+  inputs:
+    PathtoPublish: '$(Build.ArtifactStagingDirectory)/CoverageReport'
+    ArtifactName: 'CodeCoverageReport'
+    publishLocation: 'Container'
