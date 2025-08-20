@@ -14,6 +14,19 @@ namespace HospitalPracticeDoctor.Application
 
             services.AddValidatorsFromAssembly(typeof(DependencyInjection).Assembly);
 
+            var applicationServices = AppDomain.CurrentDomain.GetAssemblies()
+             .Where(assembly =>
+             {
+                 return assembly.FullName is null || assembly.FullName.Contains("Application", StringComparison.InvariantCulture);
+             })
+             .SelectMany(s => s.GetTypes())
+             .Where(p => p.CustomAttributes.Any(x => x.AttributeType == typeof(ApplicationServiceAttribute)));
+
+            foreach (var service in applicationServices)
+            {
+                services.AddTransient(service);
+            }
+
             return services;
         }
     }

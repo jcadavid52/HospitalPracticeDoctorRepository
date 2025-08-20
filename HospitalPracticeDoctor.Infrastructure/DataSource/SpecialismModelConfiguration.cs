@@ -14,11 +14,13 @@ namespace HospitalPracticeDoctor.Infrastructure.DataSource
 
             builder.HasKey(s => s.Id);
 
-            builder.Property(s => s.Name)
-                .HasConversion(name => name.Value,
-                    value => new Name(value))
-                .IsRequired()
-                .HasMaxLength((int)SpecialismPropertiesConfig.NameMaxLength);
+            builder.OwnsOne(d => d.Name, name =>
+            {
+                name.Property(n => n.Value)
+                    .HasColumnName("Name")
+                    .IsRequired()
+                    .HasMaxLength((int)SpecialismPropertiesConfig.NameMaxLength);
+            });
 
             builder.HasMany(s => s.Doctors)
                 .WithOne(p => p.Specialism)

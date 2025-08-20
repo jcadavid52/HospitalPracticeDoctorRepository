@@ -1,6 +1,6 @@
-﻿using HospitalPracticeDoctor.Domain.Entities;
+﻿using HospitalPracticeDoctor.Domain.Dtos;
 
 namespace HospitalPracticeDoctor.Application.UseCases.Doctors.GetAll
 {
-    public record GetAllResponse(List<Doctor> Doctors);
+    public record GetAllResponse(List<DoctorDto> Doctors);
 }

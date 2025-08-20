@@ -1,4 +1,5 @@
-﻿using HospitalPracticeDoctor.Infrastructure.Adapters;
+﻿using HospitalPracticeDoctor.Domain.Ports;
+using HospitalPracticeDoctor.Infrastructure.Adapters;
 using HospitalPracticeDoctor.Infrastructure.DataSource;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
@@ -13,6 +14,8 @@ namespace HospitalPracticeDoctor.Infrastructure
             IConfiguration configuration
             )
         {
+            services.AddTransient(typeof(IUnitOfWork), typeof(UnitOfWork));
+
             var connectionString = configuration.GetConnectionString("db")
              ?? throw new ArgumentNullException(nameof(configuration));
 

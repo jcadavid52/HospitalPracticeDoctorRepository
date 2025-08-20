@@ -1,6 +1,6 @@
-﻿using HospitalPracticeDoctor.Domain.Entities;
+﻿using HospitalPracticeDoctor.Domain.Dtos;
 
 namespace HospitalPracticeDoctor.Application.UseCases.Doctors.GetPaged
 {
-    public record GetPagedResponse(List<Doctor> Items,int TotalCount,int PageSize);
+    public record GetPagedResponse(List<DoctorDto> Items,int TotalCount,int PageSize);
 }
