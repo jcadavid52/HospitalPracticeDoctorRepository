@@ -15,14 +15,21 @@ namespace HospitalPracticeDoctor.Infrastructure.Adapters.DoctorAdapter
             .ToListAsync();
 
 
-        public Task<List<Doctor>> GetPagedAsync(int page, int pageSize)
+        public async Task<List<Doctor>> GetPagedAsync(int page, int pageSize)
         {
-            return Query()
+            return await Query()
                 .Include(d => d.Specialism)
                 .OrderByDescending(d => d.CreatedAt)
                 .Skip((page - 1) * pageSize)
                 .Take(pageSize)
                 .ToListAsync();
+        }
+
+        public async Task<Doctor?> GetByIdAsync(Guid id)
+        {
+           return await Query()
+                .Include(d => d.Specialism)
+                .FirstOrDefaultAsync(d => d.Id == id);
         }
 
         public async Task<string?> GetDocumentAsync(string document)
@@ -40,5 +47,6 @@ namespace HospitalPracticeDoctor.Infrastructure.Adapters.DoctorAdapter
                 .Select(d => d.Email.Value)
                 .FirstOrDefaultAsync();
         }
+
     }
 }

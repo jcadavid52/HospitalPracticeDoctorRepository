@@ -17,6 +17,7 @@ namespace HospitalPracticeDoctor.Api.Middleware
             { typeof(RegularExpressionsException), HttpStatusCode.BadRequest },
             { typeof(AgeByDocumentTypeException), HttpStatusCode.BadRequest },
             { typeof(BirthDateException), HttpStatusCode.BadRequest },
+            { typeof(NotFoundException), HttpStatusCode.NotFound },
         };
 
         public AppExceptionHandlerMiddleware(RequestDelegate next, ILogger<AppExceptionHandlerMiddleware> logger)
