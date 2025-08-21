@@ -1,4 +1,5 @@
-﻿using HospitalPracticeDoctor.Domain.Ports;
+﻿using HospitalPracticeDoctor.Domain.Exceptions;
+using HospitalPracticeDoctor.Domain.Ports;
 
 namespace HospitalPracticeDoctor.Application.Services
 {
@@ -11,7 +12,7 @@ namespace HospitalPracticeDoctor.Application.Services
 
             if (documentResult != null)
             {
-                throw new ArgumentException($"Document {document} already exists in the system.");
+                throw new DuplicateRegisterException($"Document {document} already exists in the system.");
             }
         }
 
@@ -20,7 +21,7 @@ namespace HospitalPracticeDoctor.Application.Services
             var emailResult = await doctorRepository.GetEmailAsync(email);
             if (emailResult != null)
             {
-                throw new ArgumentException($"Email {email} already exists in the system.");
+                throw new DuplicateRegisterException($"Email {email} already exists in the system.");
             }
         }
     }
