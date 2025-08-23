@@ -3,6 +3,7 @@ using HospitalPracticeDoctor.Application.UseCases.Doctors.GetAll;
 using HospitalPracticeDoctor.Application.UseCases.Doctors.GetById;
 using HospitalPracticeDoctor.Application.UseCases.Doctors.GetPaged;
 using MediatR;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
 namespace HospitalPracticeDoctor.Api.Controllers
@@ -43,6 +44,7 @@ namespace HospitalPracticeDoctor.Api.Controllers
         }
 
         [HttpPost("add")]
+        [Authorize]
         [ProducesResponseType(typeof(AddResponse), StatusCodes.Status201Created)]
         [ProducesResponseType(StatusCodes.Status500InternalServerError)]
         [ProducesResponseType(StatusCodes.Status400BadRequest)]

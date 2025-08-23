@@ -1,9 +1,13 @@
 ﻿using HospitalPracticeDoctor.Domain.Ports;
 using HospitalPracticeDoctor.Infrastructure.Adapters;
 using HospitalPracticeDoctor.Infrastructure.DataSource;
+using HospitalPracticeDoctor.Infrastructure.ExternalService;
+using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
+using Microsoft.IdentityModel.Tokens;
+using System.Text;
 
 namespace HospitalPracticeDoctor.Infrastructure
 {
@@ -15,6 +19,30 @@ namespace HospitalPracticeDoctor.Infrastructure
             )
         {
             services.AddTransient(typeof(IUnitOfWork), typeof(UnitOfWork));
+            services.AddHttpClient<IAccountHttpService, AccountHttpService>(client =>
+            {
+                client.BaseAddress = new Uri(configuration["AccountsApi:BaseUrl"]!);
+                client.Timeout = TimeSpan.FromSeconds(30);
+            });
+
+            services.AddAuthentication(options =>
+            {
+                options.DefaultAuthenticateScheme = JwtBearerDefaults.AuthenticationScheme;
+                options.DefaultChallengeScheme = JwtBearerDefaults.AuthenticationScheme;
+            }).AddJwtBearer(options =>
+            {
+                options.TokenValidationParameters = new TokenValidationParameters
+                {
+                    ValidateIssuer = true,
+                    ValidateAudience = true,
+                    ValidateLifetime = true,
+                    ValidateIssuerSigningKey = true,
+                    ValidIssuer = "tuDominio.com",
+                    ValidAudience = "tuDominio.com",
+                    IssuerSigningKey = new SymmetricSecurityKey(
+                        Encoding.UTF8.GetBytes("clavesecreta123456*C45*loremIpsum2025"))
+                };
+            });
 
             var connectionString = configuration.GetConnectionString("db")
              ?? throw new ArgumentNullException(nameof(configuration));
