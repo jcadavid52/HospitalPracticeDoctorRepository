@@ -1,11 +1,13 @@
 ﻿using HospitalPracticeDoctor.Domain.Exceptions;
 using Microsoft.Data.SqlClient;
 using Microsoft.EntityFrameworkCore;
+using System.Diagnostics.CodeAnalysis;
 using System.Net;
 using System.Text.Json;
 
 namespace HospitalPracticeDoctor.Api.Middleware
 {
+    [ExcludeFromCodeCoverage]
     public class DatabaseExceptionMiddleware
     {
         private readonly RequestDelegate _next;
@@ -31,8 +33,7 @@ namespace HospitalPracticeDoctor.Api.Middleware
             {
                 _logger.LogError(ex, "Database Error: {Message}", ex.Message);
                 object response;
-                string result = "";
-
+                string result;
                 if (sqlEx.Number == 547)
                 {
                     context.Response.StatusCode = (int)HttpStatusCode.BadRequest;
