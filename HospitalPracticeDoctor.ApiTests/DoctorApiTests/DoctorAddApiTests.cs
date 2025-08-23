@@ -14,11 +14,15 @@ namespace HospitalPracticeDoctor.ApiTests.DoctorApiTests
             _doctorDataBuilderApi = new DoctorDataBuilderApi();
             _specialismSeedDatabaseMemory = new SpecialismSeedDatabaseMemory();
             _client = apiApp.CreateClient();
+
+            var token = ApiApp<Program>.GenerateJwtToken();
+            ApiApp<Program>.GenerateAutorization(_client, token);
         }
 
         [Fact]
         public async Task CreateDoctorApi_ShouldReturnStatus201_WhenDoctorIsValid()
         {
+
             //Arrange
             var id = await _specialismSeedDatabaseMemory.SeedSpecialismDatabase("Cardiology");
 

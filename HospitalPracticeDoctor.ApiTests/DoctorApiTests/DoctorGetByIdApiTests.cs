@@ -42,5 +42,15 @@ namespace HospitalPracticeDoctor.ApiTests.DoctorApiTests
             Assert.Equal(doctor.SpecialismId,content!.Doctor.Specialism.Id);
         }
 
+        [Fact]
+        public async Task GetDoctorById_ShouldReturnStatus404_WhenDoctorIsNotFound()
+        {
+            //Arrange
+            var id = Guid.NewGuid();
+            //Act
+            var response = await _client.GetAsync($"{ApiApp<Program>.PathApiDoctor}/get-by-id?Id={id}");
+            //Assert
+            Assert.Equal(System.Net.HttpStatusCode.NotFound, response.StatusCode);
+        }
     }
 }
