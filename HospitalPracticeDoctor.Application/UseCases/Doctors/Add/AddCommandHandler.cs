@@ -10,7 +10,8 @@ namespace HospitalPracticeDoctor.Application.UseCases.Doctors.Add
     public class AddCommandHandler(
         IDoctorRepository doctorRepository,
         DoctorService doctorService,
-        IUnitOfWork unitOfWork
+        IUnitOfWork unitOfWork,
+        IAccountHttpService accountHttpService
         ) : IRequestHandler<AddCommand, AddResponse>
     {
         public async Task<AddResponse> Handle(AddCommand request, CancellationToken cancellationToken)
@@ -34,6 +35,18 @@ namespace HospitalPracticeDoctor.Application.UseCases.Doctors.Add
             await doctorService.ValidateDocumentDuplicate(request.Document);
 
             await doctorRepository.AddAsync(doctor);
+
+            await accountHttpService.CreateAccountAsync(
+                new CreateAccountDto(
+                     doctor.Name.Value + " " + doctor.LastName.Value,
+                    doctor.Email.Value,
+                    doctor.Document.Value,
+                    doctor.DocumentType.Value,
+                    "CambiarPassword123*",
+                    "CambiarPassword123*"
+                )
+            );
+
             await unitOfWork.SaveChangesAsync(cancellationToken);
 
             return new AddResponse(
