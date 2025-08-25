@@ -26,7 +26,7 @@ namespace HospitalPracticeDoctor.ApiTests
             var context = scope.ServiceProvider.GetRequiredService<DataContext>();
 
             await specialismRepository.AddAsync(specialism);
-            await context.SaveChangesAsync();
+            var result = await context.SaveChangesAsync();
 
             return specialism.Id;
         }

@@ -1,34 +1,119 @@
 ﻿using HospitalPracticeDoctor.Domain.Common;
 using HospitalPracticeDoctor.Domain.ValueObjects.Doctor;
+using System.Runtime.CompilerServices;
 
 namespace HospitalPracticeDoctor.Domain.Entities
 {
     public class Doctor: DomainEntity
     {
-        public required Name Name { get; init; }
+        private Doctor() { }
 
-        public required LastName LastName { get; init; }
+        private Doctor(
+            Name name,
+            LastName lastName,
+            Document document,
+            DocumentType documentType,
+            Email email,
+            PhoneNumber phoneNumber,
+            Address address,
+            Age age,
+            BirthDate birthdate,
+            MedicalRecordNumber medicalRecordNumber,
+            Guid specialismId
+            )
+        {
+            Name = name;
+            LastName = lastName;
+            Document = document;
+            DocumentType = documentType;
+            Email = email;
+            PhoneNumber = phoneNumber;
+            Address = address;
+            Age = age;
+            Birthdate = birthdate;
+            MedicalRecordNumber = medicalRecordNumber;
+            SpecialismId = specialismId;
+        }
 
-        public required Document Document { get; init; }
+        public Name Name { get; private set; } = default!;
 
-        public required DocumentType DocumentType { get; init; }
+        public LastName LastName { get; private set; } = default!;
 
-        public required Email Email { get; init; }
+        public Document Document { get; private set; } = default!;
 
-        public required PhoneNumber PhoneNumber { get; init; }
+        public DocumentType DocumentType { get; private set; } = default!;
 
-        public required Address Address { get; init; }
+        public Email Email { get; private set; } = default!;
 
-        public required Age Age { get; init; }
+        public PhoneNumber PhoneNumber { get; private set; } = default!;
 
-        public required BirthDate Birthdate { get; init; }
+        public Address Address { get; private set; } = default!;
 
-        public required MedicalRecordNumber MedicalRecordNumber { get; init; }
+        public Age Age { get; private set; } = default!;
+
+        public BirthDate Birthdate { get; private set; } = default!;
+
+        public MedicalRecordNumber MedicalRecordNumber { get; private set; } = default!;
 
         public DateTime CreatedAt { get; private set; } = DateTime.UtcNow;
 
-        public required Guid SpecialismId { get; init; }
+        public Guid SpecialismId { get; private set; }
 
-        public Specialism Specialism { get; init; } = default!;
+        public Specialism Specialism { get; private set; } = default!;
+
+        public void Update(
+            Name name,
+            LastName lastName,
+            Document document,
+            DocumentType documentType,
+            Email email,
+            PhoneNumber phoneNumber,
+            Address address,
+            BirthDate birthdate,
+            Guid specialismId
+            )
+        {
+
+            var calculateAge = new BirthDate(birthdate.Value).GetAge();
+
+            Name = name;
+            LastName = lastName;
+            Document = document;
+            DocumentType = documentType;
+            Email = email;
+            PhoneNumber = phoneNumber;
+            Address = address;
+            Age = new Age(calculateAge);
+            Birthdate = birthdate;
+            SpecialismId = specialismId;
+        }
+
+        public static Doctor Create(
+            Name name,
+            LastName lastName,
+            Document document,
+            DocumentType documentType,
+            Email email,
+            PhoneNumber phoneNumber,
+            Address address,
+            BirthDate birthdate,
+            MedicalRecordNumber medicalRecordNumber,
+            Guid specialismId
+            )
+        {
+            var calculateAge = new BirthDate(birthdate.Value).GetAge();
+            return new Doctor(
+                name,
+                lastName,
+                document,
+                documentType,
+                email,
+                phoneNumber,
+                address,
+                new Age(calculateAge),
+                birthdate,
+                medicalRecordNumber,
+                specialismId);
+        }
     }
 }

@@ -16,11 +16,7 @@ namespace HospitalPracticeDoctor.DomainTests
 
         public Specialism Build()
         {
-            return new Specialism
-            {
-                Id = _id,
-                Name = new Name(_name),
-            };
+           return Specialism.Create(new Name(_name));
         }
     }
 }

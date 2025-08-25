@@ -15,10 +15,7 @@ namespace HospitalPracticeDoctor.ApiTests
 
         public Specialism Build()
         {
-            return new Specialism
-            {
-                Name = new Name(_name),
-            };
+            return Specialism.Create(new Name(_name));
         }
     }
 }

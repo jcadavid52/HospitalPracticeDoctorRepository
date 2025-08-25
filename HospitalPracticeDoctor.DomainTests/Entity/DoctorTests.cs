@@ -25,8 +25,7 @@ namespace HospitalPracticeDoctor.DomainTests.Entity
             var recordNumber = "1234567890";
             var age = 30;
             var birthDate = DateOnly.FromDateTime(DateTime.UtcNow.AddYears(-age));
-            var specialism = new SpecialismDataBuilder().Build();
-
+            var specialismId = Guid.NewGuid();
             //Act
             var doctor = _doctorDataBuilder
                             .WithFirstName(firstName)
@@ -37,12 +36,11 @@ namespace HospitalPracticeDoctor.DomainTests.Entity
                             .WithPhoneNumber(phoneNumber)
                             .WithAddress(address)
                             .WithBirthDate(birthDate)
-                            .WithSpecialism(specialism)
+                            .WithSpecialismId(specialismId)
                             .WithMedicalRecordNumber(recordNumber)
                             .Build();
 
             //Assert
-
             Assert.Equal(doctor.Name.Value, firstName);
             Assert.Equal(doctor.LastName.Value, lastName);
             Assert.Equal(doctor.Document.Value, document);
@@ -53,8 +51,7 @@ namespace HospitalPracticeDoctor.DomainTests.Entity
             Assert.Equal(doctor.Birthdate.Value, birthDate);
             Assert.Equal(doctor.DocumentType.Value, documentType);
             Assert.Equal(doctor.MedicalRecordNumber.Value, recordNumber);
-            Assert.Equal(doctor.Specialism.Id, specialism.Id);
-            Assert.Equal(doctor.Specialism.Name, specialism.Name);
+            Assert.Equal(doctor.SpecialismId,specialismId);
         }
 
         [Theory]

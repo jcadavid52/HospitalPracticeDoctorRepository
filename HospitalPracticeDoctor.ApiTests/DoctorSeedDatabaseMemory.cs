@@ -28,7 +28,7 @@ namespace HospitalPracticeDoctor.ApiTests
                          .Build();
 
             await doctorRepository.AddAsync(doctor);
-            await context.SaveChangesAsync();
+            var result = await context.SaveChangesAsync();
 
             return doctor;
         }
