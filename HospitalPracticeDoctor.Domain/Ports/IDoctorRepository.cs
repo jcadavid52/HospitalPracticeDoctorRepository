@@ -1,4 +1,5 @@
-﻿using HospitalPracticeDoctor.Domain.Entities;
+﻿using HospitalPracticeDoctor.Domain.Dtos;
+using HospitalPracticeDoctor.Domain.Entities;
 
 namespace HospitalPracticeDoctor.Domain.Ports
 {
@@ -13,5 +14,7 @@ namespace HospitalPracticeDoctor.Domain.Ports
         Task<string?> GetDocumentAsync(string document);
 
         Task<string?> GetEmailAsync(string email);
+
+        Task UpdateAsync(DoctorEditDto doctorEditDto);
     }
 }
