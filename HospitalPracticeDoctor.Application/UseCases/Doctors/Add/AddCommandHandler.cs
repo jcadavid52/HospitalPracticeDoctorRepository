@@ -29,8 +29,8 @@ namespace HospitalPracticeDoctor.Application.UseCases.Doctors.Add
                 request.SpecialismId
             );
 
-            await doctorService.ValidateEmailDuplicate(request.Email);
-            await doctorService.ValidateDocumentDuplicate(request.Document);
+            await doctorService.ValidateRegisterEmailDuplicate(request.Email);
+            await doctorService.ValidateRegisterDocumentDuplicate(request.Document);
 
             await doctorRepository.AddAsync(doctor);
 

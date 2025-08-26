@@ -15,6 +15,6 @@ namespace HospitalPracticeDoctor.Domain.Ports
 
         Task<string?> GetEmailAsync(string email);
 
-        Task UpdateAsync(DoctorEditDto doctorEditDto);
+        Task<Doctor?> UpdateAsync(DoctorUpdateDto doctorEditDto);
     }
 }

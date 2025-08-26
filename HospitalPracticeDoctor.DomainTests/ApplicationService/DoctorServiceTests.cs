@@ -27,7 +27,7 @@ namespace HospitalPracticeDoctor.DomainTests.ApplicationService
 
             //Assert
             await Assert.ThrowsAsync<DuplicateRegisterException>(() =>
-             _doctorService.ValidateDocumentDuplicate(document)
+             _doctorService.ValidateRegisterDocumentDuplicate(document)
             );
         }
 
@@ -39,7 +39,7 @@ namespace HospitalPracticeDoctor.DomainTests.ApplicationService
 
             //Act
             _doctorRepositoryMock.GetDocumentAsync(document).Returns((string)null!);
-            var exception = await Record.ExceptionAsync(() => _doctorService.ValidateDocumentDuplicate(document));
+            var exception = await Record.ExceptionAsync(() => _doctorService.ValidateRegisterDocumentDuplicate(document));
 
             //Assert
             Assert.Null(exception);
@@ -56,7 +56,7 @@ namespace HospitalPracticeDoctor.DomainTests.ApplicationService
 
             //Assert
             await Assert.ThrowsAsync<DuplicateRegisterException>(() =>
-             _doctorService.ValidateEmailDuplicate(email)
+             _doctorService.ValidateRegisterEmailDuplicate(email)
             );
         }
 
@@ -68,7 +68,7 @@ namespace HospitalPracticeDoctor.DomainTests.ApplicationService
 
             //Act
             _doctorRepositoryMock.GetEmailAsync(email).Returns((string)null!);
-            var exception = await Record.ExceptionAsync(() => _doctorService.ValidateEmailDuplicate(email));
+            var exception = await Record.ExceptionAsync(() => _doctorService.ValidateRegisterEmailDuplicate(email));
 
             //Assert
             Assert.Null(exception);

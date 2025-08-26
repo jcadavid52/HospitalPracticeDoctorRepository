@@ -1,6 +1,6 @@
 ﻿namespace HospitalPracticeDoctor.Domain.Dtos
 {
-    public record DoctorEditDto(
+    public record DoctorUpdateDto(
         Guid Id,
         string? Name,
         string? LastName,
@@ -10,6 +10,6 @@
         string? PhoneNumber,
         string? Address,
         DateOnly? BirthDate,
-        Guid SpecialismId
+        Guid? SpecialismId
     );
 }

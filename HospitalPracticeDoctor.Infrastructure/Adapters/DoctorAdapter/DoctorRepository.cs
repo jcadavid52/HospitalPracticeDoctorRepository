@@ -50,25 +50,27 @@ namespace HospitalPracticeDoctor.Infrastructure.Adapters.DoctorAdapter
                 .FirstOrDefaultAsync();
         }
 
-        public async Task UpdateAsync(DoctorEditDto doctorEditDto)
+        public async Task<Doctor?> UpdateAsync(DoctorUpdateDto doctorEditDto)
         {
             var entityDoctor = await Query()
-                               .FirstOrDefaultAsync(doctor => doctor.Id == doctorEditDto.Id);
+                               .FirstOrDefaultAsync(doctor =>
+                               doctor.Id == doctorEditDto.Id);
 
-            if (entityDoctor is null) return;
+            if (entityDoctor is null) return null;
 
             entityDoctor.Update(
                 new Name(doctorEditDto.Name ?? entityDoctor.Name.Value),
-                new LastName(doctorEditDto.LastName ?? entityDoctor.Name.Value),
+                new LastName(doctorEditDto.LastName ?? entityDoctor.LastName.Value),
                 new Document(doctorEditDto.Document ?? entityDoctor.Document.Value),
                 DocumentType.From(doctorEditDto.DocumentType ?? entityDoctor.DocumentType.Value),
                 new Email(doctorEditDto.Email ?? entityDoctor.Email.Value),
                 new PhoneNumber(doctorEditDto.PhoneNumber ?? entityDoctor.PhoneNumber.Value),
                 new Address(doctorEditDto.Address ?? entityDoctor.Address.Value),
                 new BirthDate(doctorEditDto.BirthDate ?? entityDoctor.Birthdate.Value),
-                doctorEditDto.SpecialismId
+                doctorEditDto.SpecialismId ?? entityDoctor.SpecialismId
             );
 
+            return entityDoctor;
         }
     }
 }
