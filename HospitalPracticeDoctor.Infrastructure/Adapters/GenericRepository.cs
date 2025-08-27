@@ -9,5 +9,7 @@ namespace HospitalPracticeDoctor.Infrastructure.Adapters
         public IQueryable<T> Query() => context.Set<T>();
 
         public async Task AddAsync(T entity) => await context.Set<T>().AddAsync(entity);
+
+        public void Delete(T Entity) => context.Set<T>().Remove(Entity);
     }
 }
