@@ -1,4 +1,5 @@
 ﻿using HospitalPracticeDoctor.Application.UseCases.Doctors.Add;
+using HospitalPracticeDoctor.Application.UseCases.Doctors.Update;
 using HospitalPracticeDoctor.Domain.Entities;
 using HospitalPracticeDoctor.Domain.ValueObjects.Doctor;
 
@@ -91,6 +92,21 @@ namespace HospitalPracticeDoctor.ApiTests
                 _medicalRecordNumber,
                 _specialismId
                 );
+        }
+
+        public UpdateCommand UpdateCommand(Guid id)
+        {
+            return new UpdateCommand(
+                _firstName,
+                _lastName,
+                _documentType,
+                _document,
+                _email,
+                _phoneNumber,
+                _address,
+                _birthDate,
+                _specialismId
+            ) with { Id = id };
         }
 
         public Doctor Build()
