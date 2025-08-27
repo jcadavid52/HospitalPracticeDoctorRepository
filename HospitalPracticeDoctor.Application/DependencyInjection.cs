@@ -1,5 +1,6 @@
 ﻿using FluentValidation;
 using Microsoft.Extensions.DependencyInjection;
+using SharpGrip.FluentValidation.AutoValidation.Mvc.Extensions;
 
 namespace HospitalPracticeDoctor.Application
 {
@@ -26,6 +27,9 @@ namespace HospitalPracticeDoctor.Application
             {
                 services.AddTransient(service);
             }
+
+            services.AddFluentValidationAutoValidation();
+            services.AddValidatorsFromAssembly(typeof(DependencyInjection).Assembly);
 
             return services;
         }
