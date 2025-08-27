@@ -1,4 +1,5 @@
 ﻿using HospitalPracticeDoctor.Application.UseCases.Doctors.Add;
+using HospitalPracticeDoctor.Application.UseCases.Doctors.Update;
 using HospitalPracticeDoctor.Domain.Entities;
 using HospitalPracticeDoctor.Domain.ValueObjects.Doctor;
 
@@ -16,7 +17,6 @@ namespace HospitalPracticeDoctor.ApiTests
         private string _address = "calle 20 valida";
         private string _medicalRecordNumber = "1234567890";
         private Guid _specialismId = Guid.NewGuid();
-        private Specialism _specialism = new SpecialismDataBuilderApi().Build();
 
         public DoctorDataBuilderApi WithFirstName(string firstName)
         {
@@ -94,22 +94,35 @@ namespace HospitalPracticeDoctor.ApiTests
                 );
         }
 
+        public UpdateCommand UpdateCommand(Guid id)
+        {
+            return new UpdateCommand(
+                _firstName,
+                _lastName,
+                _documentType,
+                _document,
+                _email,
+                _phoneNumber,
+                _address,
+                _birthDate,
+                _specialismId
+            ) with { Id = id };
+        }
+
         public Doctor Build()
         {
-            return new Doctor
-            {
-                Name = new Name(_firstName),
-                LastName = new LastName(_lastName),
-                Document = new Document(_document),
-                DocumentType = DocumentType.From(_documentType),
-                Email = new Email(_email),
-                PhoneNumber = new PhoneNumber(_phoneNumber),
-                Address = new Address(_address),
-                Birthdate = new BirthDate(_birthDate),
-                Age = new Age(new BirthDate(_birthDate).GetAge()),
-                MedicalRecordNumber = new MedicalRecordNumber(_medicalRecordNumber),
-                SpecialismId = _specialismId
-            };
+            return Doctor.Create(
+                new Name(_firstName),
+                new LastName(_lastName),
+                new Document(_document),
+                DocumentType.From(_documentType),
+                new Email(_email),
+                new PhoneNumber(_phoneNumber),
+                new Address(_address),
+                new BirthDate(_birthDate),
+                new MedicalRecordNumber(_medicalRecordNumber),
+                _specialismId
+            );
         }
     }
 }

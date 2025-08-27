@@ -3,10 +3,19 @@ using HospitalPracticeDoctor.Domain.ValueObjects.Specialism;
 
 namespace HospitalPracticeDoctor.Domain.Entities
 {
-    public class Specialism:DomainEntity
+    public class Specialism: DomainEntity
     {
-        public Name Name { get; init; } = default!;
+        private Specialism() { }
 
-        public ICollection<Doctor> Doctors { get; init; } = new List<Doctor>();
+        private Specialism(Name name)
+        {
+            Name = name;
+        }
+
+        public Name Name { get; private set; } = default!;
+
+        public ICollection<Doctor> Doctors { get; private set; } = new List<Doctor>();
+
+        public static Specialism Create(Name name) => new(name);
     }
 }

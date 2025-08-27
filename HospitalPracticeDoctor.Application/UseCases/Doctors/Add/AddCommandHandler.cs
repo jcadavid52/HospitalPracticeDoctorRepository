@@ -16,23 +16,21 @@ namespace HospitalPracticeDoctor.Application.UseCases.Doctors.Add
     {
         public async Task<AddResponse> Handle(AddCommand request, CancellationToken cancellationToken)
         {
-            var doctor = new Doctor
-            {
-                Name = new Name(request.Name),
-                LastName = new LastName(request.LastName),
-                Email = new Email(request.Email),
-                PhoneNumber = new PhoneNumber(request.PhoneNumber),
-                Document = new Document(request.Document),
-                DocumentType = DocumentType.From(request.DocumentType),
-                Address = new Address(request.Address),
-                Birthdate = new BirthDate(request.BirthDate),
-                Age = new Age(new BirthDate(request.BirthDate).GetAge()),
-                MedicalRecordNumber = new MedicalRecordNumber(request.MedicalRecordNumber),
-                SpecialismId = request.SpecialismId
-            };
+            var doctor = Doctor.Create(
+                new Name(request.Name),
+                new LastName(request.LastName),
+                new Document(request.Document),
+                DocumentType.From(request.DocumentType),
+                new Email(request.Email),
+                new PhoneNumber(request.PhoneNumber),
+                new Address(request.Address),
+                new BirthDate(request.BirthDate),
+                new MedicalRecordNumber(request.MedicalRecordNumber),
+                request.SpecialismId
+            );
 
-            await doctorService.ValidateEmailDuplicate(request.Email);
-            await doctorService.ValidateDocumentDuplicate(request.Document);
+            await doctorService.ValidateRegisterEmailDuplicate(request.Email);
+            await doctorService.ValidateRegisterDocumentDuplicate(request.Document);
 
             await doctorRepository.AddAsync(doctor);
 
