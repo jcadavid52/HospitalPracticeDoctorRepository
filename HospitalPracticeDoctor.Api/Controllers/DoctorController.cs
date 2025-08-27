@@ -1,4 +1,5 @@
 ﻿using HospitalPracticeDoctor.Application.UseCases.Doctors.Add;
+using HospitalPracticeDoctor.Application.UseCases.Doctors.Delete;
 using HospitalPracticeDoctor.Application.UseCases.Doctors.GetAll;
 using HospitalPracticeDoctor.Application.UseCases.Doctors.GetById;
 using HospitalPracticeDoctor.Application.UseCases.Doctors.GetPaged;
@@ -70,6 +71,17 @@ namespace HospitalPracticeDoctor.Api.Controllers
 
             var doctorId = await mediator.Send(command);
 
+            return Ok(doctorId);
+        }
+
+        [HttpDelete("delete/{id}")]
+        [Authorize]
+        [ProducesResponseType(typeof(Guid), StatusCodes.Status200OK)]
+        [ProducesResponseType(StatusCodes.Status500InternalServerError)]
+        [ProducesResponseType(StatusCodes.Status404NotFound)]
+        public async Task<IActionResult> DeleteAsync(Guid id)
+        {
+            var doctorId = await mediator.Send(new DeleteCommand() with { Id = id});
             return Ok(doctorId);
         }
     }
