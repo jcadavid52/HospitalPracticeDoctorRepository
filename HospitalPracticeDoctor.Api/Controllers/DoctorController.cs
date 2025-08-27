@@ -57,7 +57,7 @@ namespace HospitalPracticeDoctor.Api.Controllers
             return Created("",resultAdd);
         }
 
-        [HttpPatch("update/{id}")]
+        [HttpPut("update/{id}")]
         [Authorize]
         [ProducesResponseType(typeof(Guid),StatusCodes.Status200OK)]
         [ProducesResponseType(StatusCodes.Status500InternalServerError)]
