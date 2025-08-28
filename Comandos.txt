@@ -1,0 +1,1 @@
+Add-Migration NombreDeTuMigracion -Project NombreDelProyectoDeMigraciones -StartupProject NombreDelProyectoDeInicio -OutputDir "CarpetaDeDestinoDeMigraciones"
